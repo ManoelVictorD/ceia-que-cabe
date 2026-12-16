@@ -167,3 +167,10 @@ body {
   * { transition: none !important; animation: none !important; }
   .item:hover { transform: none; }
 }
+
+/* Personalidade onda 3 (16/12/2026): mesa de ceia — direção própria, fora do esqueleto repetido. */
+body{background-image:radial-gradient(#9a341222 1.2px,transparent 1.3px);background-size:20px 20px}
+h1,h2{font-family:Georgia,'Times New Roman',serif;letter-spacing:-.02em}
+section,article,.card,.cartao{border-radius:18px}
+button,.botao{border-radius:18px}
+header{border-bottom:4px solid #9a3412}
