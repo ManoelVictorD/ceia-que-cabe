@@ -74,3 +74,7 @@ seção 3 (site estático / jogo single-player local) de
 
 - Não vende nada, não coleta dado, não guarda nada em servidor, não
   pede senha/CPF/pagamento, não promete preço de mercado.
+
+## Canário A49
+
+Canary token (web bug) A49 plantado em 16/12/2026 — tripwire de detecção: https://canarytokens.com/traffic/w83xcr71kphmahxbjgigzcy92/post.jsp (URL nunca acessada pela manutenção; o workflow `canary-trava.yml` confere a presença nos dois arquivos e falha se ela sumir em silêncio).

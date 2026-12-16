@@ -96,3 +96,7 @@ como reportar em [SECURITY.md](SECURITY.md); resposta a incidentes em
 
 MIT — ver [LICENSE](LICENSE). Jogo educativo gratuito; preços em reais
 são referência do jogo e as variações são do IPCA/IBGE citado.
+
+## Canário A49
+
+Canary token (web bug) A49 plantado em 16/12/2026 — tripwire de detecção: https://canarytokens.com/traffic/w83xcr71kphmahxbjgigzcy92/post.jsp (URL nunca acessada pela manutenção; o workflow `canary-trava.yml` confere a presença nos dois arquivos e falha se ela sumir em silêncio).
