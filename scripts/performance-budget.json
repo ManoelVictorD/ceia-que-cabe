@@ -1,0 +1,9 @@
+{
+  "dir": "dist",
+  "base": "/ceia-que-cabe/",
+  "toolsDir": ".",
+  "entry": "index.html",
+  "budgetBytes": 335215,
+  "budgetMs": 6534,
+  "nota": "medido na elevação onda 11 (16/12/2026): 290601 bytes, load 3267ms; budget = medido + margem registrada (bytes +15%+1KiB, load x2 ou +3s); estouro reprova o CI"
+}
