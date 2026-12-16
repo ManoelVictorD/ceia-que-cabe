@@ -84,14 +84,7 @@ vulnerabilidades. Modelo de ameaças em [THREAT-MODEL.md](THREAT-MODEL.md);
 como reportar em [SECURITY.md](SECURITY.md); resposta a incidentes em
 [docs/INCIDENT-RESPONSE.md](docs/INCIDENT-RESPONSE.md).
 
-- **Canary token (A49):** ressalva registrada — a geração do token foi
-  tentada uma vez em 16/12/2026 pela rota web (canarytokens.org, tipo
-  web bug) e não foi concluída no ambiente de execução (a requisição
-  não retornou token). Nenhuma URL de canário de outro projeto foi
-  reutilizada, nenhuma URL foi inventada e nenhuma URL de canário foi
-  acessada. A trava `canary-trava` em CI confere este registro no
-  README e no THREAT-MODEL; o plantio da URL https entra em commit
-  próprio assim que a geração for possível.
+- **Canary token (A49) plantado em 16/12/2026:** https://h1zo5ue9vf0bq31luw5399rsw.canarytokens.com/ — tripwire de detecção (web bug, memo conforme o repositório); se alguém acessar, o alerta chega ao e-mail do mantenedor. Nunca acessada por nós; a trava `canary-trava` confere a presença aqui e no THREAT-MODEL sem acessar a URL.
 
 ## Próximos passos / Roadmap
 

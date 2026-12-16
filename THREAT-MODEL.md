@@ -40,15 +40,7 @@ seção 3 (site estático / jogo single-player local) de
 
 ## Canary A49
 
-- **Canary token (A49) — ressalva de geração (16/12/2026):** uma
-  tentativa de geração pela rota web (canarytokens.org, tipo web bug)
-  foi feita e não retornou token no ambiente de execução. Nenhuma URL
-  de canário de outro repositório foi reutilizada, nenhuma URL foi
-  inventada e nenhuma URL de canário foi acessada. A trava
-  `canary-trava` (com entrada em `workflows:` e `dependencies:` do
-  `actions.lock`) confere o registro neste arquivo e no README a cada
-  push; o plantio da URL https entra em commit próprio assim que a
-  geração for possível.
+- **Canary token (A49) plantado em 16/12/2026:** https://h1zo5ue9vf0bq31luw5399rsw.canarytokens.com/ — tripwire de detecção (web bug, memo conforme o repositório); se alguém acessar, o alerta chega ao e-mail do mantenedor. Nunca acessada por nós; a trava `canary-trava` confere a presença aqui e no README sem acessar a URL.
 
 ## Cobertura por catálogo (A57–A64)
 
