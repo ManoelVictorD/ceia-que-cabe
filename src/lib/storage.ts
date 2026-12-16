@@ -12,6 +12,9 @@ export interface Recorde {
 
 const CHAVE = 'ceia-que-cabe:recordes:v1';
 const MAXIMO = 5;
+// Teto antes do parse: recordes legítimos têm poucos KB; texto gigante
+// no localStorage (adulterado) é recusado sem custo de JSON.parse.
+const MAX_TEXTO = 65536;
 
 function numeroSeguro(bruto: unknown, maximo: number): number {
   const n = typeof bruto === 'number' ? bruto : Number(bruto);
@@ -37,7 +40,7 @@ export function sanitizarRecordes(bruto: unknown): Recorde[] {
 export function carregarRecordes(storage: Storage | undefined = globalThis.localStorage): Recorde[] {
   try {
     const texto = storage?.getItem(CHAVE);
-    if (!texto) return [];
+    if (!texto || texto.length > MAX_TEXTO) return [];
     return sanitizarRecordes(JSON.parse(texto));
   } catch {
     return [];

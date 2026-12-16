@@ -12,9 +12,9 @@ estático, 100% local, sem back-end, sem conta, sem dado em servidor.
 | 4 | Contrato/API | N/A | Sem API própria nem consumo de API em runtime |
 | 5 | Sistema | ✅ | Build Vite + preview servido e navegado pelo console-check |
 | 6 | E2E/UI | ✅ | `scripts/console-check.mjs`: trocar item, rodada de mercado, fechar ceia, 4 abas |
-| 7 | Acessibilidade | ✅ | Cartas-botão por teclado, foco visível, `progressbar` rotulado, `aria-live`, `prefers-reduced-motion`, contraste alto |
-| 8 | Visual | ✅ | Identidade própria conferida no build; grades responsivas |
-| 9 | Performance | ✅ | Bundle único pequeno, fontes auto-hospedadas, sem rede em runtime |
+| 7 | Acessibilidade | ⚠️ GAP nomeado (dono: Pôti, prazo: 2026-12-21) | Recursos presentes (teclado, foco visível, `progressbar` rotulado, `aria-live`, `prefers-reduced-motion`), mas sem auditoria axe/WCAG executável — ✅ anterior era decorativo (auditoria 16/12) |
+| 8 | Visual | ⚠️ GAP nomeado (dono: Pôti, prazo: 2026-12-21) | Sem screenshot diff automatizado — ✅ anterior era decorativo (auditoria 16/12) |
+| 9 | Performance | ⚠️ GAP nomeado (dono: Pôti, prazo: 2026-12-21) | Bundle pequeno e sem rede em runtime, mas sem medição/orçamento (LCP/INP/CLS) registrado — ✅ anterior era decorativo (auditoria 16/12) |
 | 10 | Carga | N/A | Sem servidor; hospedagem estática do GitHub Pages |
 | 11 | Estresse | N/A | Sem servidor nem fila; cálculo local O(categorias) |
 | 12 | Soak | N/A | Sessão curta no navegador, sem processo de longa duração |
@@ -26,11 +26,11 @@ estático, 100% local, sem back-end, sem conta, sem dado em servidor.
 | 18 | Secret scan | ✅ | Gitleaks histórico completo com trava A51 + TruffleHog verified,unknown |
 | 19 | Fuzz | ✅ | Entradas extremas/NaN/JSON quebrado nos testes de motor e storage |
 | 20 | Pentest | ✅ | `docs/TESTE-ADVERSARIO.md` (vetores tentados e desprovados) |
-| 21 | Mutação | N/A | Motor pequeno com asserts de valor exato; mutação formal desproporcional — registrado, não escondido |
-| 22 | Property-based | ✅ | Eventos determinísticos por seed verificados (mesmo seed, mesmos eventos; sem repetir item) |
+| 21 | Mutação | ⚠️ GAP nomeado (dono: Pôti, prazo: 2026-12-21) | Superfície existe (motor de regras); N/A por custo/conveniência é proibido — rebaixado na auditoria 16/12 |
+| 22 | Property-based | ⚠️ GAP nomeado (dono: Pôti, prazo: 2026-12-21) | Determinismo de seed testado não é property-based (sem invariantes geradas) — ✅ anterior era decorativo (auditoria 16/12) |
 | 23 | Snapshot | N/A | Sem snapshot frágil de DOM; asserts semânticos por papel/texto |
-| 24 | Compatibilidade | ✅ | Navegadores modernos (ES2022); sem API exótica |
-| 25 | Dispositivo/responsivo | ✅ | Grades que colapsam, viewport meta, alvos de toque grandes |
+| 24 | Compatibilidade | ⚠️ GAP nomeado (dono: Pôti, prazo: 2026-12-21) | Sem matriz de navegadores executada — ✅ anterior era decorativo (auditoria 16/12) |
+| 25 | Dispositivo/responsivo | ⚠️ GAP nomeado (dono: Pôti, prazo: 2026-12-21) | Grades responsivas e viewport presentes, sem teste em tamanhos/aparelhos reais — rebaixado na auditoria 16/12 |
 | 26 | Offline/PWA | N/A | Sem service worker por decisão registrada (A29); página carregada funciona sem rede |
 | 27 | Migração/dados | ✅ | `sanitizarRecordes`: dado corrompido/adulterado volta vazio/limitado |
 | 28 | Backup/restore | N/A | Sem dado em servidor; recordes locais apagáveis e recriáveis |
@@ -41,7 +41,7 @@ estático, 100% local, sem back-end, sem conta, sem dado em servidor.
 | 33 | Smoke | ✅ | Console-check confirma montagem real (não só HTTP 200) |
 | 34 | Exploratório | ✅ | Teste adversário documentado |
 | 35 | i18n | N/A | Produto em pt-BR por definição; números formatados pt-BR |
-| 36 | Usabilidade | ✅ | Linguagem simples, fonte do preço onde o olho bate, dica de troca |
+| 36 | Usabilidade | ⚠️ GAP nomeado (dono: Pôti, prazo: 2026-12-21) | Linguagem simples por desenho, sem teste com usuário real registrado — rebaixado na auditoria 16/12 |
 | 37 | LGPD | ✅ | Nenhum dado sai do aparelho; sem conta, sem rastreador, apagar em 1 clique |
 | 38 | Firmware/HIL | N/A | Sem hardware |
 | 39 | Supply-chain | ✅ | Actions por SHA + `actions.lock`, zizmor, Scorecard, SBOM CycloneDX |

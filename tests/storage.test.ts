@@ -43,6 +43,15 @@ describe('recordes locais', () => {
     expect(lista[0].convidados).toBe(40);
     expect(lista[0].data).toBe('');
   });
+  it('recusa texto gigante antes do parse (regressão auditoria 16/12)', () => {
+    const s = fakeStorage();
+    const gigante = JSON.stringify(Array.from({ length: 5000 }, () => (
+      { pontos: 1, economia: 0, satisfacao: 1, convidados: 2, data: '' }
+    )));
+    expect(gigante.length).toBeGreaterThan(65536);
+    s.setItem('ceia-que-cabe:recordes:v1', gigante);
+    expect(carregarRecordes(s)).toEqual([]);
+  });
   it('limpa recordes', () => {
     const s = fakeStorage();
     salvarRecorde({ pontos: 1, economia: 0, satisfacao: 1, convidados: 2, data: '' }, s);
