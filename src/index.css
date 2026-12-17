@@ -168,9 +168,9 @@ body {
   .item:hover { transform: none; }
 }
 
-/* Personalidade onda 3 (16/12/2026): mesa de ceia — direção própria, fora do esqueleto repetido. */
-body{background-image:radial-gradient(#9a341222 1.2px,transparent 1.3px);background-size:20px 20px}
-h1,h2{font-family:Georgia,'Times New Roman',serif;letter-spacing:-.02em}
-section,article,.card,.cartao{border-radius:18px}
-button,.botao{border-radius:18px}
-header{border-bottom:4px solid #9a3412}
+/* Refinamento de personalidade (17/12/2026): mesa posta à noite —
+   brilho de vela no topo, fio dourado sob o cabeçalho e sombra quente
+   nos painéis. Substitui a camada parametrizada da onda 3. */
+body { background-image: radial-gradient(60rem 26rem at 50% -8rem, rgba(224,165,38,0.20), transparent 70%); background-repeat: no-repeat; }
+header { border-bottom: 3px solid rgba(224,165,38,0.7); }
+.painel { box-shadow: 0 18px 38px rgba(18,41,28,0.16); }

@@ -1,0 +1,34 @@
+{
+  "dir": "dist",
+  "base": "/ceia-que-cabe/",
+  "toolsDir": ".",
+  "baseline": "tests/visual/baseline-desktop.png",
+  "maxDiffRatio": 0.045,
+  "estados": {
+    "carregando": {
+      "atrasarPadrao": "**/*.js"
+    },
+    "vazio": {
+      "passos": [
+        {
+          "clicarTexto": "Recordes",
+          "papel": "tab"
+        },
+        {
+          "esperaTexto": "Nenhuma ceia fechada ainda"
+        }
+      ]
+    },
+    "erro": {
+      "passos": [
+        {
+          "preencherRotulo": "Orçamento total",
+          "valor": "0"
+        },
+        {
+          "esperaTexto": "Orçamento mínimo"
+        }
+      ]
+    }
+  }
+}
