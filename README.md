@@ -96,3 +96,12 @@ como reportar em [SECURITY.md](SECURITY.md); resposta a incidentes em
 
 MIT — ver [LICENSE](LICENSE). Jogo educativo gratuito; preços em reais
 são referência do jogo e as variações são do IPCA/IBGE citado.
+
+## Como usar
+
+```bash
+npm ci --ignore-scripts
+npm run dev
+```
+
+Testes: rode a suíte do repositório antes de qualquer mudança (comando no `package.json`/CI). Contribuição: veja `CONTRIBUTING.md`.
