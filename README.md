@@ -23,6 +23,10 @@ O **Ceia Que Cabe** é um jogo em pt-BR para treinar a troca antes:
    importado) e o porquê de cada troca, em reais e em satisfação.
 5. **Recordes locais** — melhores pontuações guardadas no aparelho.
 
+## Captura de tela
+
+![Captura de tela da interface do projeto](tests/visual/baseline-desktop.png)
+
 ## Honestidade dos dados
 
 - As variações do IPCA são as oficiais de novembro/2026 (IBGE,
