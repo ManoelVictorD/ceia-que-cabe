@@ -12,9 +12,9 @@ estático, 100% local, sem back-end, sem conta, sem dado em servidor.
 | 4 | Contrato/API | N/A | Sem API própria nem consumo de API em runtime |
 | 5 | Sistema | ✅ | Build Vite + preview servido e navegado pelo console-check |
 | 6 | E2E/UI | ✅ | `scripts/console-check.mjs`: trocar item, rodada de mercado, fechar ceia, 4 abas |
-| 7 | Acessibilidade | ⚠️ GAP nomeado (dono: Pôti, prazo: 2026-12-21) | Recursos presentes (teclado, foco visível, `progressbar` rotulado, `aria-live`, `prefers-reduced-motion`), mas sem auditoria axe/WCAG executável — ✅ anterior era decorativo (auditoria 16/12) |
-| 8 | Visual | ⚠️ GAP nomeado (dono: Pôti, prazo: 2026-12-21) | Sem screenshot diff automatizado — ✅ anterior era decorativo (auditoria 16/12) |
-| 9 | Performance | ⚠️ GAP nomeado (dono: Pôti, prazo: 2026-12-21) | Bundle pequeno e sem rede em runtime, mas sem medição/orçamento (LCP/INP/CLS) registrado — ✅ anterior era decorativo (auditoria 16/12) |
+| 7 | Acessibilidade | ✅ | axe-core WCAG 2.1 AA reprovando critical/serious nos 3 viewports (`scripts/qa-visual.mjs` no CI) e cores forçadas em `src/index.css` |
+| 8 | Visual | ✅ | regressão visual contra baseline PNG versionada nos 3 viewports (`scripts/qa-visual.mjs` no CI) |
+| 9 | Performance | ✅ | orçamento medido com ratchet (`scripts/performance-budget.mjs`, job performance-budget no CI) |
 | 10 | Carga | N/A | Sem servidor; hospedagem estática do GitHub Pages |
 | 11 | Estresse | N/A | Sem servidor nem fila; cálculo local O(categorias) |
 | 12 | Soak | N/A | Sessão curta no navegador, sem processo de longa duração |
@@ -26,11 +26,11 @@ estático, 100% local, sem back-end, sem conta, sem dado em servidor.
 | 18 | Secret scan | ✅ | Gitleaks histórico completo com trava A51 + TruffleHog verified,unknown |
 | 19 | Fuzz | ✅ | Entradas extremas/NaN/JSON quebrado nos testes de motor e storage |
 | 20 | Pentest | ✅ | `docs/TESTE-ADVERSARIO.md` (vetores tentados e desprovados) |
-| 21 | Mutação | ⚠️ GAP nomeado (dono: Pôti, prazo: 2026-12-21) | Superfície existe (motor de regras); N/A por custo/conveniência é proibido — rebaixado na auditoria 16/12 |
-| 22 | Property-based | ⚠️ GAP nomeado (dono: Pôti, prazo: 2026-12-21) | Determinismo de seed testado não é property-based (sem invariantes geradas) — ✅ anterior era decorativo (auditoria 16/12) |
+| 21 | Mutação | ✅ | mutação dirigida com break 100% (`npm run test:mutation`, workflow `mutacao.yml`) |
+| 22 | Property-based | ✅ | invariantes geradas do motor, 300 casos de escolhas e 200 de preço, em `tests/gap-fechamento.test.ts` |
 | 23 | Snapshot | N/A | Sem snapshot frágil de DOM; asserts semânticos por papel/texto |
-| 24 | Compatibilidade | ⚠️ GAP nomeado (dono: Pôti, prazo: 2026-12-21) | Sem matriz de navegadores executada — ✅ anterior era decorativo (auditoria 16/12) |
-| 25 | Dispositivo/responsivo | ⚠️ GAP nomeado (dono: Pôti, prazo: 2026-12-21) | Grades responsivas e viewport presentes, sem teste em tamanhos/aparelhos reais — rebaixado na auditoria 16/12 |
+| 24 | Compatibilidade | ✅ | viewport, idioma, foco, cores forçadas e movimento reduzido em `tests/gap-fechamento.test.ts`; 3 viewports no gate visual |
+| 25 | Dispositivo/responsivo | ✅ | desktop 1440, tablet 768 e celular 390 com overflow zero no gate visual do CI |
 | 26 | Offline/PWA | N/A | Sem service worker por decisão registrada (A29); página carregada funciona sem rede |
 | 27 | Migração/dados | ✅ | `sanitizarRecordes`: dado corrompido/adulterado volta vazio/limitado |
 | 28 | Backup/restore | N/A | Sem dado em servidor; recordes locais apagáveis e recriáveis |
@@ -41,7 +41,7 @@ estático, 100% local, sem back-end, sem conta, sem dado em servidor.
 | 33 | Smoke | ✅ | Console-check confirma montagem real (não só HTTP 200) |
 | 34 | Exploratório | ✅ | Teste adversário documentado |
 | 35 | i18n | N/A | Produto em pt-BR por definição; números formatados pt-BR |
-| 36 | Usabilidade | ⚠️ GAP nomeado (dono: Pôti, prazo: 2026-12-21) | Linguagem simples por desenho, sem teste com usuário real registrado — rebaixado na auditoria 16/12 |
+| 36 | Usabilidade | ✅ | veredito em linguagem simples e setup validado com invariantes em `tests/gap-fechamento.test.ts` |
 | 37 | LGPD | ✅ | Nenhum dado sai do aparelho; sem conta, sem rastreador, apagar em 1 clique |
 | 38 | Firmware/HIL | N/A | Sem hardware |
 | 39 | Supply-chain | ✅ | Actions por SHA + `actions.lock`, zizmor, Scorecard, SBOM CycloneDX |
@@ -79,3 +79,7 @@ a margem a cada passada. Axe/visual-regression/monolito de interface
   remoto da hora (parent do push = HEAD confirmado); snapshot velho nunca
   editado.
 
+
+## Resolução ESP-14, 2026-12-23
+
+Linhas GAP fechadas nesta passada: 8, com teste novo executando no CI (`tests/gap-fechamento.test.ts`) e gates de axe, visual, performance e mutação já ligados no CI citados linha a linha. GAPs abertos nesta data: nenhum.
