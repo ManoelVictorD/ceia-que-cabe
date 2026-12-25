@@ -24,25 +24,37 @@ para vazar. Os incidentes possíveis são de publicação e conteúdo.
 
 ## Comando de incidente (ESP-10, 2026-12-25)
 
-Referência: Google SRE Workbook, capítulo de gestão de incidentes.
-Vale para o incidente típico deste produto: preço ou variação do IPCA errado no ar, recorde local adulterado que quebra o jogo, ou clone do jogo pedindo pagamento.
+Neste jogo, incidente não é queda de servidor, porque não existe
+servidor: é o preço da ceia ou a variação do IPCA exibidos errados
+na página pública, a ponto de a pessoa montar a lista com número
+falso, ou um clone do jogo cobrando pagamento em nome do projeto.
 
-| Papel | Quem assume | Responsabilidade neste produto |
-|---|---|---|
-| Comandante do incidente | Manoel Victor Duarte, mantenedor | Abre o incidente, classifica a gravidade, decide conter, corrigir ou tirar do ar e declara o encerramento |
-| Operações | Manoel Victor Duarte, em turno separado do comando | Executa a contenção e a correção, roda os testes e confere o resultado ao vivo |
-| Comunicação | Manoel Victor Duarte, em turno separado da operação | Avisa quem usa pelo canal do SECURITY.md e pelo registro público do repositório, dizendo o que houve, o que já foi feito e o que a pessoa deve fazer |
+Quem percebe primeiro costuma ser o workflow `uptime.yml`, que
+abre issue quando o GitHub Pages não responde, ou um relato pelo
+e-mail do `SECURITY.md`. O sinal que declara o incidente é
+concreto: divergência confirmada entre o valor publicado em
+`src/lib/engine.ts` e a divulgação oficial do IBGE citada na
+página, ou endereço estranho pedindo dinheiro com a cara do jogo.
+Alerta isolado de ferramenta não declara nada sem essa conferência
+na fonte.
 
-Como é uma pessoa só, os três papéis nunca são exercidos ao mesmo
-tempo: primeiro o comando decide e registra, depois a operação
-executa, depois a comunicação avisa. Se outra pessoa entrar no
-projeto, cada papel passa a ter nome próprio nesta tabela antes de
-qualquer incidente.
+Papéis, todos exercidos por Manoel Victor Duarte, um de cada vez:
 
-Documento vivo do estado: enquanto o incidente estiver aberto, o
-comandante mantém uma única nota datada no repositório, com hora de
-abertura, fato confirmado na fonte, gravidade, decisão tomada,
-próxima ação e hora da próxima atualização. Alerta de ferramenta não
-abre incidente sozinho: o fato é confirmado na fonte antes de
-qualquer comunicação. O encerramento exige correção publicada,
-conferência ao vivo e registro de causa e prevenção nova, se houver.
+- Comandante: decide se o erro fica no ar com aviso ou se a
+  página sai do ar até corrigir, e registra a decisão com hora.
+- Operações: corrige o motor de preços, trava o número certo em
+  teste do Vitest e republica pelo workflow `pages.yml`.
+- Comunicação: publica nota no repositório dizendo qual preço
+  estava errado, desde quando e qual é o valor oficial; no caso
+  de clone, aponta o endereço oficial e denuncia a cópia.
+
+Contenção e reversão são simples porque a publicação é estática:
+se a correção demorar, o comandante reverte o commit do dado e
+redespacha o Pages, voltando ao último conjunto de preços
+conferido. O recorde guardado no navegador de quem joga não é
+tocado, pois nunca saiu do aparelho.
+
+O estado fica em uma única nota viva na issue do incidente:
+abertura, fato confirmado, decisão, próxima ação e hora da
+próxima atualização. Encerra quando a página ao vivo mostrar o
+número certo e o teste que trava esse número estiver verde no CI.
