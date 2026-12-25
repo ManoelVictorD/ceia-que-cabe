@@ -103,7 +103,7 @@ export default function App() {
         <p className="hero-sub">
           Monte a ceia da família sem estourar o orçamento. O tomate subiu{' '}
           <strong>+43,36%</strong> em novembro, as carnes <strong>+3,54%</strong> e a cebola{' '}
-          <strong>+18,40%</strong> — troque o item certo e mantenha a festa de pé.
+          <strong>+18,40%</strong>, troque o item certo e mantenha a festa de pé.
         </p>
         <p className="hero-fonte">Fonte dos preços: {IPCA_FONTE}. Alimentação no mês: +1,70%.</p>
       </header>
@@ -316,7 +316,7 @@ export default function App() {
               </article>
               <article className="ipca-card">
                 <span>Carnes</span><strong>+3,54%</strong>
-                <p>Peru, ave natalina, pernil e frango subiram juntos — o corte escolhido é que decide a conta.</p>
+                <p>Peru, ave natalina, pernil e frango subiram juntos, o corte escolhido é que decide a conta.</p>
               </article>
             </div>
             <p>
@@ -357,19 +357,19 @@ export default function App() {
             <h2>Regras e fontes</h2>
             <ul className="regras">
               <li>Escolha convidados e orçamento, depois um item por categoria: prato principal, acompanhamento, salada, sobremesa e bebida.</li>
-              <li>Você começa com a lista de sempre (peru, farofa pronta, salada de tomate, panetone famoso e espumante importado) — ela costuma estourar o orçamento justo.</li>
+              <li>Você começa com a lista de sempre (peru, farofa pronta, salada de tomate, panetone famoso e espumante importado), ela costuma estourar o orçamento justo.</li>
               <li>Faça as 3 rodadas de mercado: preços sobem e promoções aparecem no meio da compra. Troque depois de cada rodada.</li>
               <li>Pontos: satisfação da família manda, sobra de orçamento ajuda, estourar derruba. O fim explica cada troca e a economia contra a lista original.</li>
               <li>Preços relativos com IPCA real de novembro/2026 ({IPCA_FONTE}): alimentação +1,70%, tomate +43,36%, carnes +3,54%, cebola +18,40%.</li>
-              <li>Os valores em reais são referência do jogo por convidado para treinar a troca — confira o preço da sua cidade antes de comprar.</li>
-              <li>Tudo roda no seu aparelho: sem conta, sem rede, recordes só no navegador. Navegue por teclado (Tab e Enter) — cada carta é um botão.</li>
+              <li>Os valores em reais são referência do jogo por convidado para treinar a troca, confira o preço da sua cidade antes de comprar.</li>
+              <li>Tudo roda no seu aparelho: sem conta, sem rede, recordes só no navegador. Navegue por teclado (Tab e Enter), cada carta é um botão.</li>
             </ul>
           </section>
         )}
       </main>
 
       <footer className="rodape">
-        <p>Ceia Que Cabe — jogo gratuito e local. Preços relativos: {IPCA_FONTE}.</p>
+        <p>Ceia Que Cabe, jogo gratuito e local. Preços relativos: {IPCA_FONTE}.</p>
       </footer>
     </div>
   );

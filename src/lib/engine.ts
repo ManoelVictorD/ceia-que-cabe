@@ -39,7 +39,7 @@ export const CATEGORIAS: { id: Categoria; rotulo: string; icone: string }[] = [
 ];
 
 export const CATALOGO: Item[] = [
-  { id: 'peru', nome: 'Peru assado tradicional', categoria: 'proteina', precoBase: 28, satisfacao: 96, ipca: 3.54, ipcaOficial: true, nota: 'O clássico da mesa — e o item que mais pesa no carrinho.' },
+  { id: 'peru', nome: 'Peru assado tradicional', categoria: 'proteina', precoBase: 28, satisfacao: 96, ipca: 3.54, ipcaOficial: true, nota: 'O clássico da mesa, e o item que mais pesa no carrinho.' },
   { id: 'chester', nome: 'Ave natalina temperada', categoria: 'proteina', precoBase: 19, satisfacao: 90, ipca: 3.54, ipcaOficial: true, nota: 'Quase o mesmo ritual, bem menos reais por pessoa.' },
   { id: 'pernil', nome: 'Pernil suíno com ervas', categoria: 'proteina', precoBase: 14, satisfacao: 88, ipca: 3.54, ipcaOficial: true, nota: 'Rende, agrada e costuma custar metade do peru.' },
   { id: 'frango', nome: 'Frango caipira assado', categoria: 'proteina', precoBase: 10, satisfacao: 82, ipca: 3.54, ipcaOficial: true, nota: 'A troca que salva o orçamento sem esvaziar a mesa.' },
@@ -48,19 +48,19 @@ export const CATALOGO: Item[] = [
   { id: 'farofa-caseira', nome: 'Farofa caseira de manteiga', categoria: 'acompanhamento', precoBase: 5, satisfacao: 89, ipca: 9.2, ipcaOficial: false, nota: 'Farinha, manteiga e paciência: mais gostosa e mais barata.' },
   { id: 'arroz-amendoas', nome: 'Arroz com amêndoas', categoria: 'acompanhamento', precoBase: 8, satisfacao: 86, ipca: 1.7, ipcaOficial: false, nota: 'Chique na foto, moderado no bolso.' },
   { id: 'arroz-cenoura', nome: 'Arroz com cenoura e ervas', categoria: 'acompanhamento', precoBase: 4, satisfacao: 80, ipca: 1.7, ipcaOficial: false, nota: 'Cor na mesa por uma fração do preço.' },
-  { id: 'salpicao', nome: 'Salpicão completo', categoria: 'acompanhamento', precoBase: 11, satisfacao: 92, ipca: 6.5, ipcaOficial: false, nota: 'Queridinho da família — e caro quando leva tudo.' },
+  { id: 'salpicao', nome: 'Salpicão completo', categoria: 'acompanhamento', precoBase: 11, satisfacao: 92, ipca: 6.5, ipcaOficial: false, nota: 'Queridinho da família, e caro quando leva tudo.' },
   { id: 'salada-tomate', nome: 'Salada de tomate e muçarela', categoria: 'salada', precoBase: 12, satisfacao: 88, ipca: 43.36, ipcaOficial: true, nota: 'Tomate +43,36% em novembro: o item que explodiu.' },
   { id: 'salada-folhas', nome: 'Folhas verdes com manga', categoria: 'salada', precoBase: 7, satisfacao: 84, ipca: 1.7, ipcaOficial: false, nota: 'Frescor de verão sem depender do tomate.' },
-  { id: 'vinagrete', nome: 'Vinagrete caprichado', categoria: 'salada', precoBase: 5, satisfacao: 76, ipca: 24.0, ipcaOficial: false, nota: 'Ainda leva tomate e cebola — só que bem menos.' },
+  { id: 'vinagrete', nome: 'Vinagrete caprichado', categoria: 'salada', precoBase: 5, satisfacao: 76, ipca: 24.0, ipcaOficial: false, nota: 'Ainda leva tomate e cebola, só que bem menos.' },
   { id: 'cenoura-beterraba', nome: 'Cenoura e beterraba raladas', categoria: 'salada', precoBase: 4, satisfacao: 74, ipca: 1.7, ipcaOficial: false, nota: 'Raiz barata, cor bonita, ninguém reclama.' },
   { id: 'panetone', nome: 'Panetone de marca famosa', categoria: 'sobremesa', precoBase: 13, satisfacao: 90, ipca: 1.7, ipcaOficial: false, nota: 'A caixa bonita cobra o presente, não só o bolo.' },
-  { id: 'pave', nome: 'Pavê de chocolate da família', categoria: 'sobremesa', precoBase: 7, satisfacao: 94, ipca: 1.7, ipcaOficial: false, nota: '“É pavê ou pacumê?” — satisfação máxima, preço mínimo.' },
+  { id: 'pave', nome: 'Pavê de chocolate da família', categoria: 'sobremesa', precoBase: 7, satisfacao: 94, ipca: 1.7, ipcaOficial: false, nota: '“É pavê ou pacumê?”, satisfação máxima, preço mínimo.' },
   { id: 'frutas', nome: 'Frutas da estação fatiadas', categoria: 'sobremesa', precoBase: 6, satisfacao: 80, ipca: 1.7, ipcaOficial: false, nota: 'Leve depois da ceia e amiga do orçamento.' },
   { id: 'gelatina', nome: 'Gelatina colorida em camadas', categoria: 'sobremesa', precoBase: 3, satisfacao: 70, ipca: 1.7, ipcaOficial: false, nota: 'A criançada aprova; o bolso também.' },
   { id: 'espumante', nome: 'Espumante importado', categoria: 'bebida', precoBase: 16, satisfacao: 92, ipca: 1.7, ipcaOficial: false, nota: 'O brinde caro que ninguém lembra no dia seguinte.' },
   { id: 'espumante-nacional', nome: 'Espumante nacional', categoria: 'bebida', precoBase: 9, satisfacao: 88, ipca: 1.7, ipcaOficial: false, nota: 'Mesma espuma, metade do preço.' },
   { id: 'suco', nome: 'Suco natural de maracujá', categoria: 'bebida', precoBase: 5, satisfacao: 82, ipca: 1.7, ipcaOficial: false, nota: 'Serve criança, motorista e quem não bebe.' },
-  { id: 'refrigerante', nome: 'Refrigerante 2 litros', categoria: 'bebida', precoBase: 4, satisfacao: 75, ipca: 1.7, ipcaOficial: false, nota: 'O clássico que nunca falta — nem estoura a conta.' },
+  { id: 'refrigerante', nome: 'Refrigerante 2 litros', categoria: 'bebida', precoBase: 4, satisfacao: 75, ipca: 1.7, ipcaOficial: false, nota: 'O clássico que nunca falta, nem estoura a conta.' },
 ];
 
 export const LISTA_ORIGINAL: Record<Categoria, string> = {
@@ -174,7 +174,7 @@ export function avaliar(
   const penalidade = dentro ? 0 : Math.min(500, (Math.abs(sobra) / Math.max(orcamento, 1)) * 800);
   const pontos = Math.max(0, Math.round(satisfacao * 8.5 + bonusSobra - penalidade));
   const veredito = !dentro
-    ? 'A ceia estourou o orçamento — troque o item mais caro e tente de novo.'
+    ? 'A ceia estourou o orçamento, troque o item mais caro e tente de novo.'
     : satisfacao >= 88
       ? 'Ceia de festa grande: família feliz e bolso inteiro.'
       : satisfacao >= 80
