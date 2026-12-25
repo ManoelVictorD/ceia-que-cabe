@@ -44,3 +44,44 @@ e screenshots olhados registrados no relatório do grupo 7.
 ## ESP-20: runbook e taxa de queima (2026-12-22)
 
 Procedimento de incidente deste projeto em [`docs/RUNBOOK.md`](RUNBOOK.md): sintomas reais da stack, onde olhar logs, métricas e health, diagnóstico passo a passo, mitigação, rollback, alerta por taxa de queima do orçamento de erro do SLO de 99% (14,4x em 1 h/5 min e 6x em 6 h/30 min, com a tradução para a medição real do projeto), escalação e pós-incidente. Gate executável no CI em `tests/runbook-esp20.test.ts` cobra as seções obrigatórias e os limiares numéricos.
+
+## Passada ESP-08 a ESP-14 de 2026-12-25 (baseline A175)
+
+HEAD base conferido ao vivo antes da aplicação:
+`3f0b765b591d6755220566dbe34d71cef2686787`. Produto: jogo local de montar a ceia dentro do orçamento. N/A só por superfície
+inexistente nomeada na própria linha; nenhum repositório pulado.
+
+| Disciplina | Veredito | Decisão e evidência |
+|---|---|---|
+| ESP-08 | N/A | sem aplicativo desktop e sem shell.openExternal; é página web estática |
+| ESP-09 | N/A | sem firmware, dispositivo ou produto IoT |
+| ESP-10 | PASSA | seção de comando de incidente acrescentada em docs/INCIDENT-RESPONSE.md |
+| ESP-11 | N/A | sem servidor próprio, host virtual, link absoluto gerado, cache compartilhado ou redefinição de senha; publicação estática no GitHub Pages |
+| ESP-12 | PASSA | linha de base por ajuste registrada nesta seção e conferida contra index.html e src/lib |
+| ESP-13 | PASSA | PRIVACY.md ganhou direitos do art. 18, canal, gratuidade e registro; recorde local sem identificador |
+| ESP-14 | PASSA | tests/tabela-decisao-esp14.test.ts executa 8/8 colunas viáveis de validarSetup |
+
+Referências: ESP-08 Electron, abertura externa validada só para
+protocolo e destino nomeados. ESP-09 ETSI EN 303 645, item 5.2,
+política pública de divulgação de vulnerabilidade de IoT. ESP-10
+Google SRE Workbook, comando de incidente com papéis nomeados.
+ESP-11 OWASP WSTG-INPV-17, injeção no cabeçalho Host. ESP-12 NIST
+SSDF PW.9, configuração segura por padrão. ESP-13 LGPD art. 18,
+direitos do titular sem custo. ESP-14 ISTQB, item 4.2.3, tabela de
+decisão com cobertura medida pelas colunas viáveis.
+
+### Linha de base de configuração segura por padrão (ESP-12)
+
+Conferida contra o código neste HEAD. Ajuste que sair desta linha
+exige atualizar esta tabela na mesma passada.
+
+| Ajuste | Valor padrão neste produto | Por que é o padrão seguro |
+|---|---|---|
+| Rede e embutimento | CSP em index.html com connect-src 'none', object-src 'none' e script-src 'self' | o jogo não chama rede nem aceita objeto embutido |
+| Recordes locais | sanitizarRecordes limita a lista a 5 itens, recusa texto acima de 65536 caracteres antes do parse e limita cada número | dado adulterado no localStorage não quebra nem infla o recorde |
+| Entrada da partida | validarSetup exige orçamento de R$ 50 a R$ 100000 e de 2 a 40 convidados | fora da faixa o jogo recusa com mensagem, sem calcular |
+| Conta e telemetria | sem conta, sem analytics e sem fonte externa rastreável | não há credencial nem rastreio para vazar |
+
+### Tabela de decisão (ESP-14)
+
+validarSetup em src/lib/engine.ts: condições orçamento abaixo do mínimo, orçamento acima do teto, convidados abaixo do mínimo ou não inteiros e convidados acima do teto. Colunas viáveis exercidas: 8 de 8 combinações montadas na tabela do teste (válida, cada falha isolada, falhas combinadas e valores não finitos). Cobertura medida: 8/8 colunas executadas em tests/tabela-decisao-esp14.test.ts.
