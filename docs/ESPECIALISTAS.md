@@ -85,3 +85,31 @@ exige atualizar esta tabela na mesma passada.
 ### Tabela de decisão (ESP-14)
 
 validarSetup em src/lib/engine.ts: condições orçamento abaixo do mínimo, orçamento acima do teto, convidados abaixo do mínimo ou não inteiros e convidados acima do teto. Colunas viáveis exercidas: 8 de 8 combinações montadas na tabela do teste (válida, cada falha isolada, falhas combinadas e valores não finitos). Cobertura medida: 8/8 colunas executadas em tests/tabela-decisao-esp14.test.ts.
+
+## ESP-15 a ESP-21 (2026-12-27)
+
+- ESP-15 N/A: a mesa da ceia é desenhada com texto, cor e forma na
+  própria página. Não existe foto de comida nem imagem de conteúdo em
+  raster para oferecer em larguras diferentes, e declarar `srcset`
+  sem candidato real seria inventar tamanho.
+- ESP-16 PASSA, corrigido nesta passada: as quatro abas do jogo
+  dividiam o título único do `index.html`. Agora `src/App.tsx` troca
+  `document.title` a cada aba, Jogar, Preços do IPCA, Recordes e
+  Regras e fontes, cada uma com nome próprio na aba do navegador.
+- ESP-17 PASSA: varredura de captura vazia ou silenciosa no código
+  todo, incluindo `scripts/`. A captura vazia do `scripts/teclado-check.mjs`
+  agora registra aviso nomeado no stderr ao tropeçar numa pasta
+  ilegível. Os blocos só com comentário já diziam o motivo no lugar,
+  como o armazenamento cheio que mantém o jogo em memória.
+- ESP-18 PASSA, criado nesta passada: `.env.example` lista as
+  variáveis de ferramenta de QA que os scripts leem, todas opcionais
+  e sem valor real. O jogo em si não lê nenhuma.
+- ESP-19 PASSA, já existia e foi conferido no conteúdo: job
+  `dependency-review` no `ci.yml`, só em pull request, action fixada
+  por SHA completo e `fail-on-severity: high`.
+- ESP-20 PASSA: `docs/SLO.md` ganhou o critério de chamar pessoa,
+  preso à sonda que confirma a página fora do ar e ao erro que
+  impede montar a ceia, com a falha isolada nomeada como ruído.
+- ESP-21 N/A: o veredito da ceia é conta determinística sobre preço
+  do IPCA e orçamento. Não há treino nem serviço de modelo, logo não
+  há esquema de treino para validar contra o de serviço.

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   CATEGORIAS,
   IPCA_ALIMENTACAO,
@@ -26,6 +26,18 @@ type Nivel = 'apertado' | 'justo' | 'folga';
 
 export default function App() {
   const [aba, setAba] = useState<Aba>('Jogar');
+
+  // Título único por aba (WCAG 2.4.2): quem navega por leitor de tela
+  // ou volta pela aba do navegador sabe em que parte do jogo está.
+  useEffect(() => {
+    const titulos: Record<Aba, string> = {
+      Jogar: 'Jogar: Ceia Que Cabe',
+      'Preços do IPCA': 'Preços do IPCA: Ceia Que Cabe',
+      Recordes: 'Recordes da família: Ceia Que Cabe',
+      'Regras e fontes': 'Regras e fontes: Ceia Que Cabe',
+    };
+    document.title = titulos[aba];
+  }, [aba]);
   const [convidados, setConvidados] = useState(8);
   const [nivel, setNivel] = useState<Nivel>('justo');
   const [orcamento, setOrcamento] = useState(orcamentoSugerido(8, 'justo'));
