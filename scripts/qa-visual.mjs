@@ -282,7 +282,10 @@ try {
       await new Promise((r) => setTimeout(r, estados.carregando.atrasoMs ?? 6000));
       await route.fallback();
     });
-    const navegacao = page.goto(url, { waitUntil: "domcontentloaded", timeout: 30000 }).catch(() => null);
+    const navegacao = page.goto(url, { waitUntil: "domcontentloaded", timeout: 30000 }).catch((erro) => {
+      console.error(`aviso qa-visual: navegação do estado carregando interrompida (${erro.message}); a espera do seletor logo abaixo decide a conferência`);
+      return null;
+    });
     try {
       await page.waitForSelector(estados.carregando.seletor || '[data-estado="carregando"]', { timeout: 20000 });
       const texto = await page.locator(estados.carregando.seletor || '[data-estado="carregando"]').first().textContent();

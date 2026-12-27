@@ -113,3 +113,11 @@ validarSetup em src/lib/engine.ts: condições orçamento abaixo do mínimo, or�
 - ESP-21 N/A: o veredito da ceia é conta determinística sobre preço
   do IPCA e orçamento. Não há treino nem serviço de modelo, logo não
   há esquema de treino para validar contra o de serviço.
+- Correção pós-cético (2026-12-27): a verificação independente achou
+  a navegação do cenário de carregamento em `scripts/qa-visual.mjs`
+  com captura silenciosa sem justificativa, contra o ESP-17 declarado
+  acima. Agora ela registra aviso nomeado no stderr do script, com a
+  mensagem do erro, e a espera do seletor logo abaixo continua
+  decidindo a conferência. Varredura ampla refeita no repo inteiro,
+  incluindo `scripts/`: zero captura vazia ou silenciosa sem
+  justificativa no lugar.
