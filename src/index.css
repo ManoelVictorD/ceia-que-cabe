@@ -31,6 +31,7 @@ body {
 .skip-link {
   position: absolute; left: -9999px; top: 0; z-index: 10;
   background: var(--pinheiro); color: var(--creme); padding: 0.6rem 1rem;
+  min-height: 44px; display: inline-flex; align-items: center;
 }
 .skip-link:focus { left: 0; }
 

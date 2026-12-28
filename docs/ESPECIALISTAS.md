@@ -121,3 +121,7 @@ validarSetup em src/lib/engine.ts: condições orçamento abaixo do mínimo, or�
   decidindo a conferência. Varredura ampla refeita no repo inteiro,
   incluindo `scripts/`: zero captura vazia ou silenciosa sem
   justificativa no lugar.
+
+## Correção semanal de 28/12/2026: skip-link único
+
+A varredura profunda semanal dos especialistas de 28/12/2026 achou dois links de pular sobrepostos no mesmo ponto nas dez larguras capturadas. Ficou um só, para o jogo, no conteúdo principal, com foco visível ao tabular e altura mínima de 44 px. O link removido apontava para a raiz da aplicação, destino que o link mantido já cobre ao levar ao jogo. Identidade, layout e o restante da página foram preservados.
