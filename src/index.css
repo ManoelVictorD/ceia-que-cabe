@@ -12,6 +12,7 @@
   --cranberry: #b3232f;
   --tinta: #22301f;
   --verde-ok: #1e7a46;
+  --alvo-toque: 44px;
 }
 
 * { box-sizing: border-box; }
@@ -31,7 +32,7 @@ body {
 .skip-link {
   position: absolute; left: -9999px; top: 0; z-index: 10;
   background: var(--pinheiro); color: var(--creme); padding: 0.6rem 1rem;
-  min-height: 44px; display: inline-flex; align-items: center;
+  min-height: var(--alvo-toque); display: inline-flex; align-items: center;
 }
 .skip-link:focus { left: 0; }
 
